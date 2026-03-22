@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 import { numberFormatter } from "@/common/formatters";
 import { ChartEmptyStateMessage } from "@/components/empty-state/chart-empty-state-message";
@@ -50,12 +50,7 @@ export function OdometerChart({
     >
       <ComposedChart accessibilityLayer data={chartData}>
         <CartesianGrid strokeDasharray="3 3" />
-        <XAxis
-          dataKey="datetime"
-          tickLine={false}
-          axisLine={false}
-          tickFormatter={(value) => format(value, "MMM y")}
-        />
+        <XAxis dataKey="datetime" tick={false} axisLine={false} />
         <YAxis
           domain={["auto", "auto"]}
           tickFormatter={(value) => numberFormatter.format(Number(value))}
@@ -64,9 +59,11 @@ export function OdometerChart({
           cursor={false}
           content={
             <ChartTooltipContent
-              className="w-[175px]"
-              hideLabel
+              labelFormatter={(value) =>
+                format(parseISO(value), "ccc, dd MMM y")
+              }
               hideIndicator
+              className="w-[175px]"
             />
           }
         />

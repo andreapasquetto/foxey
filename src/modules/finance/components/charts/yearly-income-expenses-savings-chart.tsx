@@ -1,7 +1,7 @@
 "use client";
 
+import { format, parseISO } from "date-fns";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
-import { currencyFormatter } from "@/common/formatters";
 import { ChartEmptyStateMessage } from "@/components/empty-state/chart-empty-state-message";
 import {
   type ChartConfig,
@@ -47,14 +47,16 @@ export function YearlyIncomeExpensesSavingsChart({
     >
       <BarChart accessibilityLayer data={chartData}>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <YAxis
-          tickLine={false}
-          axisLine={false}
-          domain={[0, "dataMax"]}
-          tickFormatter={(value) => currencyFormatter.format(value)}
+        <XAxis dataKey="month" tick={false} axisLine={false} />
+        <YAxis tickLine={false} axisLine={false} domain={[0, "dataMax"]} />
+        <ChartTooltip
+          content={
+            <ChartTooltipContent
+              labelFormatter={(value) => format(parseISO(value), "MMMM")}
+              className="w-[175px]"
+            />
+          }
         />
-        <ChartTooltip content={<ChartTooltipContent className="w-[175px]" />} />
         <Bar dataKey="income" fill="var(--chart-2)" radius={2} />
         <Bar dataKey="expenses" fill="var(--chart-5)" radius={2} />
         <Bar dataKey="savings" fill="var(--chart-3)" radius={2} />

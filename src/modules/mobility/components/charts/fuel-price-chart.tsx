@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { format, formatISO, parseISO } from "date-fns";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { currencyFormatter } from "@/common/formatters";
 import { ChartEmptyStateMessage } from "@/components/empty-state/chart-empty-state-message";
@@ -22,7 +22,7 @@ export function FuelPriceChart({ refuelings }: { refuelings: Refueling[] }) {
   }
 
   const chartData = refuelings.map((refueling) => ({
-    datetime: refueling.transaction.datetime,
+    datetime: formatISO(refueling.transaction.datetime),
     price: refueling.price,
   }));
 
@@ -33,12 +33,7 @@ export function FuelPriceChart({ refuelings }: { refuelings: Refueling[] }) {
     >
       <LineChart accessibilityLayer data={chartData}>
         <CartesianGrid strokeDasharray="3 3" />
-        <XAxis
-          dataKey="datetime"
-          tickLine={false}
-          axisLine={false}
-          tickFormatter={(value) => format(value, "MMM y")}
-        />
+        <XAxis dataKey="datetime" tick={false} axisLine={false} />
         <YAxis
           domain={["auto", "auto"]}
           tickFormatter={(value) => currencyFormatter.format(Number(value))}
@@ -47,9 +42,11 @@ export function FuelPriceChart({ refuelings }: { refuelings: Refueling[] }) {
           cursor={false}
           content={
             <ChartTooltipContent
-              className="w-[175px]"
-              hideLabel
+              labelFormatter={(value) =>
+                format(parseISO(value), "ccc, dd MMM y")
+              }
               hideIndicator
+              className="w-[175px]"
             />
           }
         />

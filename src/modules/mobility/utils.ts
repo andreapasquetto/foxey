@@ -1,4 +1,5 @@
 import {
+  formatISO,
   isBefore,
   isSameMonth,
   isSameYear,
@@ -125,15 +126,15 @@ export function generateOdometerChartData(params: {
 }) {
   return [
     ...params.refuelings.map((refueling) => ({
-      datetime: refueling.transaction.datetime,
+      datetime: formatISO(refueling.transaction.datetime),
       refueling: Number(refueling.odometer),
     })),
     ...params.interventions.map((intervention) => ({
-      datetime: intervention.datetime,
+      datetime: formatISO(intervention.datetime),
       intervention: Number(intervention.odometer),
     })),
     ...params.inspections.map((inspection) => ({
-      datetime: inspection.datetime,
+      datetime: formatISO(inspection.datetime),
       inspection: Number(inspection.odometer),
     })),
   ].toSorted((a, b) => (isBefore(a.datetime, b.datetime) ? -1 : 1));

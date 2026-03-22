@@ -1,6 +1,6 @@
 "use client";
 
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { currencyFormatter } from "@/common/formatters";
 import { ChartEmptyStateMessage } from "@/components/empty-state/chart-empty-state-message";
@@ -42,12 +42,7 @@ export function MonthlyTrendChart({
     >
       <LineChart accessibilityLayer data={chartData} margin={{ left: 25 }}>
         <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="datetime"
-          tickLine={false}
-          axisLine={false}
-          tickFormatter={(value) => format(value, "MMM dd")}
-        />
+        <XAxis dataKey="datetime" tick={false} axisLine={false} />
         <YAxis
           domain={["auto", "dataMax"]}
           tickLine={false}
@@ -55,7 +50,13 @@ export function MonthlyTrendChart({
           tickFormatter={(tick) => currencyFormatter.format(tick)}
         />
         <ChartTooltip
-          content={<ChartTooltipContent className="w-[175px]" hideLabel />}
+          content={
+            <ChartTooltipContent
+              labelFormatter={(value) => format(parseISO(value), "ccc dd")}
+              hideIndicator
+              className="w-[175px]"
+            />
+          }
         />
         <Line
           dataKey="amount"

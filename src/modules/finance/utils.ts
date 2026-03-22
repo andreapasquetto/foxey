@@ -3,7 +3,7 @@ import {
   eachMonthOfInterval,
   endOfMonth,
   endOfYear,
-  format,
+  formatISO,
   isSameDay,
   isSameMonth,
   isSameYear,
@@ -72,7 +72,7 @@ export function generateMonthExpensesPerDayChartData(params: {
     );
 
     return {
-      day: format(day, "dd"),
+      day: formatISO(day),
       amount: dayTransactions.length
         ? calculateTotal(
             getTransactionsWithoutTransfers(
@@ -95,7 +95,7 @@ export function generateMonthTrendChartData(params: {
   return transactions
     .reduce<
       Array<{
-        datetime: Date;
+        datetime: string;
         amount: Decimal;
       }>
     >((acc, transaction) => {
@@ -110,7 +110,7 @@ export function generateMonthTrendChartData(params: {
       }
 
       acc.push({
-        datetime: transaction.datetime,
+        datetime: formatISO(transaction.datetime),
         amount: acc.length
           ? acc[acc.length - 1].amount.add(amountChange)
           : amountChange,
@@ -133,7 +133,7 @@ export function generateYearTrendChartData(params: {
   return transactions
     .reduce<
       Array<{
-        datetime: Date;
+        datetime: string;
         amount: Decimal;
       }>
     >((acc, transaction) => {
@@ -148,7 +148,7 @@ export function generateYearTrendChartData(params: {
       }
 
       acc.push({
-        datetime: transaction.datetime,
+        datetime: formatISO(transaction.datetime),
         amount: acc.length
           ? acc[acc.length - 1].amount.add(amountChange)
           : amountChange,
@@ -192,7 +192,7 @@ export function generateYearIncomeExpensesSavingsChartData(params: {
     );
 
     return {
-      month: format(month, "MMM"),
+      month: formatISO(month),
       income: income.toNumber(),
       expenses: expenses.toNumber(),
       savings: income.sub(expenses).toNumber(),

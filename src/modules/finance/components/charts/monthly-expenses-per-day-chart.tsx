@@ -1,6 +1,6 @@
 "use client";
 
-import { isSameMonth } from "date-fns";
+import { format, isSameMonth, parseISO } from "date-fns";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { currencyFormatter } from "@/common/formatters";
 import { ChartEmptyStateMessage } from "@/components/empty-state/chart-empty-state-message";
@@ -14,7 +14,7 @@ import type { Transaction } from "@/db/types/finance";
 import { generateMonthExpensesPerDayChartData } from "@/modules/finance/utils";
 
 const chartConfig = {
-  amont: {
+  amount: {
     label: "Amount",
   },
 } satisfies ChartConfig;
@@ -46,14 +46,22 @@ export function MonthlyExpensesPerDayChart({
     >
       <BarChart accessibilityLayer data={chartData}>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey="day" tickLine={false} axisLine={false} />
+        <XAxis dataKey="day" tick={false} axisLine={false} />
         <YAxis
           tickLine={false}
           axisLine={false}
           domain={[0, "dataMax"]}
           tickFormatter={(value) => currencyFormatter.format(value)}
         />
-        <ChartTooltip content={<ChartTooltipContent className="w-[175px]" />} />
+        <ChartTooltip
+          content={
+            <ChartTooltipContent
+              labelFormatter={(value) => format(parseISO(value), "ccc dd")}
+              hideIndicator
+              className="w-[175px]"
+            />
+          }
+        />
         <Bar dataKey="amount" fill="var(--foreground)" radius={2} />
       </BarChart>
     </ChartContainer>
