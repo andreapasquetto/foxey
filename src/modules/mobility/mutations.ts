@@ -1,14 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
 import type { CreateHighwayTripFormType } from "@/modules/mobility/schemas/create-highway-trip-form-schema";
 import type { CreateInspectionFormType } from "@/modules/mobility/schemas/create-inspection-form-schema";
+import type { CreateInterventionFormType } from "@/modules/mobility/schemas/create-intervention-form-schema";
 import type { CreateRefuelingFormType } from "@/modules/mobility/schemas/create-refueling-form-schema";
-import type { CreateServiceFormType } from "@/modules/mobility/schemas/create-service-form-schema";
 import {
   createCar,
   createHighwayTrip,
   createInspection,
+  createIntervention,
   createRefueling,
-  createService,
 } from "@/modules/mobility/server-actions";
 
 export function useCreateCarMutation() {
@@ -37,13 +37,13 @@ export function useCreateHighwayTripMutation(carId: string) {
   });
 }
 
-export function useCreateServiceMutation(carId: string) {
+export function useCreateInterventionMutation(carId: string) {
   return useMutation({
-    mutationKey: ["mobility", "services", "create"],
-    mutationFn: (service: CreateServiceFormType) =>
-      createService({
+    mutationKey: ["mobility", "interventions", "create"],
+    mutationFn: (intervention: CreateInterventionFormType) =>
+      createIntervention({
         carId,
-        service,
+        intervention,
       }),
   });
 }

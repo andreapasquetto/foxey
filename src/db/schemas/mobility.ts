@@ -48,7 +48,7 @@ export const highwayTrips = pgTable("mobility_highway_trips", {
   avgSpeed: numeric("avg_speed"),
 });
 
-export const services = pgTable("mobility_services", {
+export const interventions = pgTable("mobility_interventions", {
   id: uuid("id").defaultRandom().primaryKey(),
   carId: uuid("car_id")
     .notNull()
@@ -75,7 +75,7 @@ export const inspections = pgTable("mobility_inspections", {
 export const carRelations = relations(cars, ({ many }) => ({
   refuelings: many(refuelings),
   highwayTrips: many(highwayTrips),
-  services: many(services),
+  interventions: many(interventions),
   inspections: many(inspections),
 }));
 
@@ -101,9 +101,9 @@ export const highwayTripRelations = relations(highwayTrips, ({ one }) => ({
   }),
 }));
 
-export const serviceRelations = relations(services, ({ one }) => ({
+export const interventionsRelations = relations(interventions, ({ one }) => ({
   car: one(cars, {
-    fields: [services.carId],
+    fields: [interventions.carId],
     references: [cars.id],
   }),
 }));

@@ -3,8 +3,8 @@ import Link from "next/link";
 import {
   newHighwayTripRoute,
   newInspectionRoute,
+  newIntervention,
   newRefuelingRoute,
-  newServiceRoute,
 } from "@/common/routes";
 import { Button } from "@/components/ui/button";
 import {
@@ -52,8 +52,8 @@ export function CarActionButtons({ carId }: { carId: string }) {
               className="w-full cursor-pointer items-center justify-between"
               asChild
             >
-              <Link href={newServiceRoute(carId)} prefetch>
-                Add service <Wrench className="text-current" />
+              <Link href={newIntervention(carId)} prefetch>
+                Add intervention <Wrench className="text-current" />
               </Link>
             </Button>
           </DropdownMenuItem>

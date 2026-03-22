@@ -8,15 +8,15 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import type { Inspection, Refueling, Service } from "@/db/types/mobility";
+import type { Inspection, Intervention, Refueling } from "@/db/types/mobility";
 import { generateOdometerChartData } from "@/modules/mobility/utils";
 
 const chartConfig = {
   refueling: {
     label: "Refueling",
   },
-  service: {
-    label: "Service",
+  intervention: {
+    label: "Intervention",
   },
   inspection: {
     label: "Inspection",
@@ -25,11 +25,11 @@ const chartConfig = {
 
 export function OdometerChart({
   refuelings,
-  services,
+  interventions,
   inspections,
 }: {
   refuelings: Refueling[];
-  services: Service[];
+  interventions: Intervention[];
   inspections: Inspection[];
 }) {
   if (!refuelings.length) {
@@ -38,9 +38,9 @@ export function OdometerChart({
 
   // TODO: show less data by filtering by year
   const chartData = generateOdometerChartData({
-    refuelings: refuelings,
-    services: services,
-    inspections: inspections,
+    refuelings,
+    interventions,
+    inspections,
   });
 
   return (
@@ -78,7 +78,7 @@ export function OdometerChart({
           dot={false}
         />
         <Line
-          dataKey="service"
+          dataKey="intervention"
           type="linear"
           stroke="none"
           dot={{ fill: "var(--chart-1)" }}

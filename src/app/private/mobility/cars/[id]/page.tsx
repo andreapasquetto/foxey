@@ -4,12 +4,12 @@ import { CarActionButtons } from "@/modules/mobility/components/car-action-butto
 import { CarStats } from "@/modules/mobility/components/car-stats";
 import { HighwayTripList } from "@/modules/mobility/components/highway-trip-list";
 import { InspectionsList } from "@/modules/mobility/components/inspections-list";
+import { InterventionList } from "@/modules/mobility/components/intervention-list";
 import { RefuelingsList } from "@/modules/mobility/components/refuelings-list";
-import { ServicesList } from "@/modules/mobility/components/services-list";
 import {
   getAllInspections,
+  getAllInterventions,
   getAllRefuelings,
-  getAllServices,
   getCarById,
 } from "@/modules/mobility/server-actions";
 
@@ -24,7 +24,7 @@ export default async function CarDetailsPage(props: {
   const car = await getCarById(id);
 
   const refuelings = await getAllRefuelings(id);
-  const services = await getAllServices(id);
+  const interventions = await getAllInterventions(id);
   const inspections = await getAllInspections(id);
 
   return (
@@ -37,7 +37,7 @@ export default async function CarDetailsPage(props: {
         <Heading2>Stats</Heading2>
         <CarStats
           refuelings={refuelings}
-          services={services}
+          interventions={interventions}
           inspections={inspections}
         />
       </section>
@@ -51,8 +51,8 @@ export default async function CarDetailsPage(props: {
       </section>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <section className="space-y-6">
-          <Heading2>Services</Heading2>
-          <ServicesList services={services} />
+          <Heading2>Interventions</Heading2>
+          <InterventionList interventions={interventions} />
         </section>
         <section className="space-y-6">
           <Heading2>Inspections</Heading2>

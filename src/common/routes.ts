@@ -30,8 +30,8 @@ export const newInspectionRoute = (carId: string) =>
   `${carRoute(carId)}/inspections/new`;
 export const newRefuelingRoute = (carId: string) =>
   `${carRoute(carId)}/refuelings/new`;
-export const newServiceRoute = (carId: string) =>
-  `${carRoute(carId)}/services/new`;
+export const newIntervention = (carId: string) =>
+  `${carRoute(carId)}/interventions/new`;
 export const newCarRoute = `${carsRoute}/new`;
 
 export const placesRoute = `${privateRoute}/places`;

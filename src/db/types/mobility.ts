@@ -1,8 +1,8 @@
 import type {
   getAllHighwayTrips,
   getAllInspections,
+  getAllInterventions,
   getAllRefuelings,
-  getAllServices,
   getCarById,
 } from "@/modules/mobility/server-actions";
 
@@ -14,6 +14,8 @@ export type HighwayTrip = Awaited<
   ReturnType<typeof getAllHighwayTrips>
 >[number];
 
-export type Service = Awaited<ReturnType<typeof getAllServices>>[number];
+export type Intervention = Awaited<
+  ReturnType<typeof getAllInterventions>
+>[number];
 
 export type Inspection = Awaited<ReturnType<typeof getAllInspections>>[number];

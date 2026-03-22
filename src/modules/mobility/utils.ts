@@ -8,7 +8,7 @@ import {
   sub,
 } from "date-fns";
 import { Decimal } from "decimal.js";
-import type { Inspection, Refueling, Service } from "@/db/types/mobility";
+import type { Inspection, Intervention, Refueling } from "@/db/types/mobility";
 
 export function extractRefuelingPeriods(refuelings: Refueling[]) {
   const today = startOfToday();
@@ -120,7 +120,7 @@ export function calculatePricePerDistance(refuelings: Refueling[]) {
 
 export function generateOdometerChartData(params: {
   refuelings: Refueling[];
-  services: Service[];
+  interventions: Intervention[];
   inspections: Inspection[];
 }) {
   return [
@@ -128,9 +128,9 @@ export function generateOdometerChartData(params: {
       datetime: refueling.transaction.datetime,
       refueling: Number(refueling.odometer),
     })),
-    ...params.services.map((service) => ({
-      datetime: service.datetime,
-      service: Number(service.odometer),
+    ...params.interventions.map((intervention) => ({
+      datetime: intervention.datetime,
+      intervention: Number(intervention.odometer),
     })),
     ...params.inspections.map((inspection) => ({
       datetime: inspection.datetime,

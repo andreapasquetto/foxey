@@ -17,15 +17,15 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import type { Car } from "@/db/types/mobility";
 import { cn } from "@/lib/utils";
-import { useCreateServiceMutation } from "@/modules/mobility/mutations";
+import { useCreateInterventionMutation } from "@/modules/mobility/mutations";
 import {
-  type CreateServiceFormType,
-  createServiceFormSchema,
-} from "@/modules/mobility/schemas/create-service-form-schema";
+  type CreateInterventionFormType,
+  createInterventionFormSchema,
+} from "@/modules/mobility/schemas/create-intervention-form-schema";
 
-export function CreateServiceForm({ car }: { car: Car }) {
-  const form = useForm<CreateServiceFormType>({
-    resolver: zodResolver(createServiceFormSchema),
+export function CreateInterventionForm({ car }: { car: Car }) {
+  const form = useForm<CreateInterventionFormType>({
+    resolver: zodResolver(createInterventionFormSchema),
     defaultValues: {
       carId: car.id,
       datetime: startOfHour(new Date()),
@@ -34,9 +34,9 @@ export function CreateServiceForm({ car }: { car: Car }) {
     },
   });
 
-  const mutation = useCreateServiceMutation(car.id);
+  const mutation = useCreateInterventionMutation(car.id);
 
-  function onValidSubmit(values: CreateServiceFormType) {
+  function onValidSubmit(values: CreateInterventionFormType) {
     mutation.mutate(values);
   }
 

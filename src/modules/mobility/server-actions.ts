@@ -11,8 +11,8 @@ import {
   cars,
   highwayTrips,
   inspections,
+  interventions,
   refuelings,
-  services,
 } from "@/db/schemas/mobility";
 import {
   createTransactionTx,
@@ -21,8 +21,8 @@ import {
 import type { CreateCarFormType } from "@/modules/mobility/schemas/create-car-form-schema";
 import type { CreateHighwayTripFormType } from "@/modules/mobility/schemas/create-highway-trip-form-schema";
 import type { CreateInspectionFormType } from "@/modules/mobility/schemas/create-inspection-form-schema";
+import type { CreateInterventionFormType } from "@/modules/mobility/schemas/create-intervention-form-schema";
 import type { CreateRefuelingFormType } from "@/modules/mobility/schemas/create-refueling-form-schema";
-import type { CreateServiceFormType } from "@/modules/mobility/schemas/create-service-form-schema";
 
 export async function createCar(car: CreateCarFormType) {
   const userId = await getCurrentUserId();
@@ -146,28 +146,28 @@ export async function getAllHighwayTrips(carId: string) {
   }));
 }
 
-export async function createService(params: {
+export async function createIntervention(params: {
   carId: string;
-  service: CreateServiceFormType;
+  intervention: CreateInterventionFormType;
 }) {
-  const { carId, service } = params;
-  await db.insert(services).values({
-    carId: service.carId,
-    datetime: service.datetime,
-    odometer: String(service.odometer),
-    notes: service.notes,
+  const { carId, intervention } = params;
+  await db.insert(interventions).values({
+    carId: intervention.carId,
+    datetime: intervention.datetime,
+    odometer: String(intervention.odometer),
+    notes: intervention.notes,
   });
   revalidatePath(carRoute(carId));
   redirect(carRoute(carId));
 }
 
-export async function getAllServices(carId: string) {
-  return await db.query.services.findMany({
+export async function getAllInterventions(carId: string) {
+  return await db.query.interventions.findMany({
     with: {
       car: true,
     },
-    where: eq(services.carId, carId),
-    orderBy: [services.datetime],
+    where: eq(interventions.carId, carId),
+    orderBy: [interventions.datetime],
   });
 }
 

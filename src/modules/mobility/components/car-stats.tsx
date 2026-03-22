@@ -20,7 +20,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { Inspection, Refueling, Service } from "@/db/types/mobility";
+import type { Inspection, Intervention, Refueling } from "@/db/types/mobility";
 import { cn } from "@/lib/utils";
 import { FuelPriceChart } from "@/modules/mobility/components/charts/fuel-price-chart";
 import { OdometerChart } from "@/modules/mobility/components/charts/odometer-chart";
@@ -36,11 +36,11 @@ import {
 
 export function CarStats({
   refuelings,
-  services,
+  interventions,
   inspections,
 }: {
   refuelings: Refueling[];
-  services: Service[];
+  interventions: Intervention[];
   inspections: Inspection[];
 }) {
   const [fuelConsumptionFormat, setFuelConsumptionFormat] = useState<
@@ -230,7 +230,7 @@ export function CarStats({
           <ItemTitle>Trend</ItemTitle>
           <OdometerChart
             refuelings={refuelings}
-            services={services}
+            interventions={interventions}
             inspections={inspections}
           />
         </div>
