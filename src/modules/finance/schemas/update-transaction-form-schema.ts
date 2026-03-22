@@ -1,7 +1,7 @@
 import { z } from "zod";
 import {
   nullableStringSchema,
-  positiveRequiredNumberSchema,
+  positiveNullableNumberSchema,
 } from "@/common/schemas";
 
 export const updateTransactionFormSchema = z.object({
@@ -9,7 +9,7 @@ export const updateTransactionFormSchema = z.object({
   datetime: z.date(),
   categoryId: z.uuid().nullable(),
   placeId: z.uuid().nullable(),
-  amount: positiveRequiredNumberSchema,
+  amount: positiveNullableNumberSchema,
   description: nullableStringSchema,
   tagId: z.uuid().nullable(),
 });

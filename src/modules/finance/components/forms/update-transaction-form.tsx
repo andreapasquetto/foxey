@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { XComboboxField } from "@/components/form/x-combobox-field";
 import { XDatePickerField } from "@/components/form/x-date-picker-field";
+import { XNullableNumberField } from "@/components/form/x-nullable-number-field";
 import { XNullableTextField } from "@/components/form/x-nullable-text-field";
-import { XNumberField } from "@/components/form/x-number-field";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -36,7 +36,7 @@ export function UpdateTransactionForm({
       datetime: transaction.datetime,
       categoryId: transaction.category?.id ?? null,
       placeId: transaction.place?.id ?? null,
-      amount: Number(transaction.amount),
+      amount: null,
       description: transaction.description ?? null,
       // TODO: figure out if a transaction can have multiple tags (for now, it's not necessary)
       tagId: transaction.tags.length ? transaction.tags[0].tag.id : null,
@@ -92,11 +92,11 @@ export function UpdateTransactionForm({
             readOnly
           />
         </Field>
-        <XNumberField
+        <XNullableNumberField
           control={form.control}
           name="amount"
           label="Amount"
-          placeholder="0.01"
+          placeholder={transaction.amount}
           step={0.01}
           min={0.01}
         />

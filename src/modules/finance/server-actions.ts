@@ -577,50 +577,62 @@ export async function getTransactionsByIdsMap(ids: string[]) {
 export async function updateTransaction(
   transaction: UpdateTransactionFormType,
 ) {
-  const transactionId = transaction.id;
-  const transactionAmount = new Decimal(transaction.amount);
-
-  const existingTransaction = await getTransactionById(transactionId);
-  const existingTransactionAmount = new Decimal(existingTransaction.amount);
+  const id = transaction.id;
+  const existingRecord = await getTransactionById(id);
 
   await db.transaction(async (tx) => {
-    if (existingTransaction.tags.length) {
+    if (existingRecord.tags.length) {
       await tx
         .delete(transactionTags)
-        .where(eq(transactionTags.transactionId, existingTransaction.id));
+        .where(eq(transactionTags.transactionId, existingRecord.id));
     }
     if (transaction.tagId) {
       await tx.insert(transactionTags).values({
-        transactionId: existingTransaction.id,
+        transactionId: existingRecord.id,
         tagId: transaction.tagId,
       });
     }
-    await tx
-      .update(transactions)
-      .set({
-        datetime: transaction.datetime,
-        categoryId: transaction.categoryId,
-        placeId: transaction.placeId,
-        amount: transaction.amount.toString(),
-        description: transaction.description,
-      })
-      .where(eq(transactions.id, transactionId));
 
-    if (!existingTransactionAmount.equals(transactionAmount)) {
-      if (existingTransaction.fromWalletId) {
+    const amountHasChanged = transaction.amount !== null;
+    if (amountHasChanged) {
+      const newAmount = new Decimal(transaction.amount!);
+      await tx
+        .update(transactions)
+        .set({
+          datetime: transaction.datetime,
+          categoryId: transaction.categoryId,
+          placeId: transaction.placeId,
+          amount: newAmount.toString(),
+          description: transaction.description,
+        })
+        .where(eq(transactions.id, id));
+
+      const existingAmount = new Decimal(existingRecord.amount);
+      if (existingRecord.fromWalletId) {
         await updateWalletAmountTx(tx, {
-          walletId: existingTransaction.fromWalletId,
-          add: existingTransactionAmount,
-          sub: transactionAmount,
+          walletId: existingRecord.fromWalletId,
+          add: existingAmount,
+          sub: newAmount,
         });
       }
-      if (existingTransaction.toWalletId) {
+      if (existingRecord.toWalletId) {
         await updateWalletAmountTx(tx, {
-          walletId: existingTransaction.toWalletId,
-          add: transactionAmount,
-          sub: existingTransactionAmount,
+          walletId: existingRecord.toWalletId,
+          sub: existingAmount,
+          add: newAmount,
         });
       }
+    } else {
+      await tx
+        .update(transactions)
+        .set({
+          datetime: transaction.datetime,
+          categoryId: transaction.categoryId,
+          placeId: transaction.placeId,
+          amount: existingRecord.amount,
+          description: transaction.description,
+        })
+        .where(eq(transactions.id, id));
     }
   });
   revalidatePath(financeRoute);
