@@ -1,5 +1,6 @@
 "use server";
 
+import { Decimal } from "decimal.js";
 import { and, desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
@@ -70,7 +71,12 @@ export async function createRefueling(params: {
       carId: refueling.carId,
       transactionId: newTransactionId,
       price: String(refueling.price),
-      quantity: String(refueling.quantity),
+      quantity: refueling.quantity
+        ? String(refueling.quantity)
+        : new Decimal(refueling.cost)
+            .div(refueling.price)
+            .toDecimalPlaces(2)
+            .toString(),
       isFull: refueling.isFull,
       isNecessary: refueling.isNecessary,
       trip: refueling.trip ? String(refueling.trip) : null,

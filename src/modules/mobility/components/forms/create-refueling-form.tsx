@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { startOfHour } from "date-fns";
-import Decimal from "decimal.js";
+import { Decimal } from "decimal.js";
 import { ChevronsUpDown } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { XCheckboxField } from "@/components/form/x-checkbox-field";
@@ -54,9 +54,9 @@ export function CreateRefuelingForm({
       walletId: null,
       tagId: null,
       description: null,
-      price: 0,
-      quantity: 0,
       cost: 0,
+      price: 0,
+      quantity: null,
       isFull: true,
       isNecessary: true,
       trip: null,
@@ -163,11 +163,12 @@ export function CreateRefuelingForm({
               step={0.001}
               min={0.001}
             />
-            <XNumberField
+            <XNullableNumberField
               control={form.control}
               name="quantity"
               label="Quantity (L)"
               placeholder={quantityPlaceholder}
+              description="If left blank, the value will be calculated automatically."
               step={0.01}
               min={0.01}
             />

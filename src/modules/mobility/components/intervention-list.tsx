@@ -1,5 +1,5 @@
 import { format, formatDuration, intervalToDuration } from "date-fns";
-import Decimal from "decimal.js";
+import { Decimal } from "decimal.js";
 import { Clock, Notebook, Route } from "lucide-react";
 import { numberFormatter } from "@/common/formatters";
 import { EmptyStateMessage } from "@/components/empty-state/empty-state-message";
