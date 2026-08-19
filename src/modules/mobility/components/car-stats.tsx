@@ -86,13 +86,16 @@ export function CarStats({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-        <Item variant="outline">
+        <Item variant="outline" className="items-start">
           <ItemContent>
-            <ItemDescription>Monthly fuel costs</ItemDescription>
-            <ItemTitle>
-              {currencyFormatter.format(stats.fuelCost.thisMonth.toNumber())}
-            </ItemTitle>
-            <p className="text-sm text-muted-foreground">
+            <ItemTitle>Fuel costs</ItemTitle>
+            <ItemDescription>
+              <span className="text-foreground">
+                {currencyFormatter.format(stats.fuelCost.thisMonth.toNumber())}
+              </span>{" "}
+              this month
+            </ItemDescription>
+            <ItemDescription>
               <span className="text-foreground">
                 {currencyFormatter.format(stats.fuelCost.lastMonth.toNumber())}
               </span>{" "}
@@ -114,89 +117,100 @@ export function CarStats({
                   </span>
                 </>
               )}
-            </p>
-            <p className="text-sm text-muted-foreground">
+            </ItemDescription>
+            <ItemDescription>
               <span className="text-foreground">
                 {currencyFormatter.format(stats.fuelCost.thisYear.toNumber())}
               </span>{" "}
               this year
-            </p>
-            <p className="text-sm text-muted-foreground">
+            </ItemDescription>
+            <ItemDescription>
               <span className="text-foreground">
                 {currencyFormatter.format(stats.fuelCost.total.toNumber())}
               </span>{" "}
-              in total
-            </p>
+              total
+            </ItemDescription>
           </ItemContent>
         </Item>
-        <Item variant="outline">
+        <Item variant="outline" className="items-start">
           <ItemContent>
-            <ItemDescription>Average distance before refueling</ItemDescription>
-            <ItemTitle>
-              {stats.distance.average
-                ? `${numberFormatter.format(stats.distance.average.toNumber())} km`
-                : "-"}
-            </ItemTitle>
+            <ItemTitle>Distance driven</ItemTitle>
             {stats.distance.thisYear && (
-              <p className="text-sm text-muted-foreground">
+              <ItemDescription>
                 <span className="text-foreground">
                   {numberFormatter.format(stats.distance.thisYear.toNumber())}{" "}
-                  km{" "}
+                  km
                 </span>{" "}
-                driven this year
-              </p>
+                this year
+              </ItemDescription>
             )}
             {stats.distance.lastYear && (
-              <p className="text-sm text-muted-foreground">
+              <ItemDescription>
                 <span className="text-foreground">
                   {numberFormatter.format(stats.distance.lastYear.toNumber())}{" "}
                   km
                 </span>{" "}
-                driven last year
-              </p>
+                last year
+              </ItemDescription>
             )}
             {stats.distance.total && (
-              <p className="text-sm text-muted-foreground">
+              <ItemDescription>
                 <span className="text-foreground">
                   {numberFormatter.format(stats.distance.total.toNumber())} km
                 </span>{" "}
-                driven in total
-              </p>
+                in total
+              </ItemDescription>
+            )}
+            {stats.distance.average && (
+              <ItemDescription>
+                <span className="text-foreground">
+                  {numberFormatter.format(stats.distance.average.toNumber())} km
+                </span>{" "}
+                avg. before refueling
+              </ItemDescription>
             )}
           </ItemContent>
         </Item>
-        <Item variant="outline" className="relative">
+        <Item variant="outline" className="relative items-start">
           <ItemContent>
-            <ItemDescription>Last fuel consumption</ItemDescription>
-            <ItemTitle>
-              {stats.fuelConsumption.last
-                ? `${numberFormatter.format(stats.fuelConsumption.last[fuelConsumptionFormat].toDecimalPlaces(2).toNumber())} ${fuelConsumptionFormat}`
-                : "-"}
-            </ItemTitle>
+            <ItemTitle>Fuel consumption</ItemTitle>
             {stats.fuelConsumption.last && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="absolute top-3 right-3 text-foreground"
-                    onClick={() =>
-                      setFuelConsumptionFormat(
-                        fuelConsumptionFormat === "km/L" ? "L/100km" : "km/L",
-                      )
-                    }
-                  >
-                    <Calculator />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  Change unit of <br /> measurement
-                </TooltipContent>
-              </Tooltip>
+              <>
+                <ItemDescription>
+                  Last was{" "}
+                  <span className="text-foreground">
+                    {numberFormatter.format(
+                      stats.fuelConsumption.last[fuelConsumptionFormat]
+                        .toDecimalPlaces(2)
+                        .toNumber(),
+                    )}{" "}
+                    {fuelConsumptionFormat}
+                  </span>
+                </ItemDescription>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="absolute top-3 right-3 text-foreground"
+                      onClick={() =>
+                        setFuelConsumptionFormat(
+                          fuelConsumptionFormat === "km/L" ? "L/100km" : "km/L",
+                        )
+                      }
+                    >
+                      <Calculator />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    Change unit of <br /> measurement
+                  </TooltipContent>
+                </Tooltip>
+              </>
             )}
             {stats.fuelConsumption.avg && (
               <p className="text-sm text-muted-foreground">
-                All-time average is{" "}
+                All-time avg. is{" "}
                 <span className="text-foreground">
                   {numberFormatter.format(
                     stats.fuelConsumption.avg[fuelConsumptionFormat]
