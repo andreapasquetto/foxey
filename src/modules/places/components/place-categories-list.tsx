@@ -23,22 +23,10 @@ export function PlaceCategoriesList({
     <div className="space-y-2">
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {categories.map((c) => {
-          const [category, subCategory] = c.name.split("/");
           return (
             <Item key={c.id} variant="outline">
               <ItemContent>
-                <ItemTitle>
-                  {subCategory ? (
-                    <>
-                      <span className="text-muted-foreground">
-                        {category.trim()}
-                      </span>{" "}
-                      / {subCategory.trim()}
-                    </>
-                  ) : (
-                    category
-                  )}
-                </ItemTitle>
+                <ItemTitle>{c.name.trim()}</ItemTitle>
               </ItemContent>
             </Item>
           );

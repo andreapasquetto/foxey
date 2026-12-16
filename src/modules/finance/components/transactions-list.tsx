@@ -86,18 +86,29 @@ export function TransactionsList({
                   </Link>
                 )}
               </TableCell>
-              <TableCell>{transaction.category?.name}</TableCell>
+              <TableCell>
+                {transaction.category?.name.includes("/") ? (
+                  <>
+                    <p className="text-muted-foreground text-xs">
+                      {transaction.category.name.split("/")[0].trim()}
+                    </p>
+                    <p>{transaction.category.name.split("/")[1].trim()}</p>
+                  </>
+                ) : (
+                  transaction.category?.name
+                )}
+              </TableCell>
               <TableCell className="group">
                 {transaction.place && (
                   <Link href={placeRoute(transaction.place.id)} target="_blank">
-                    <div className="group-hover:underline">
-                      {transaction.place.name}
-                    </div>
                     {transaction.place.category && (
-                      <div className="space-x-2 text-sm text-muted-foreground group-hover:underline">
+                      <div className="space-x-2 text-xs text-muted-foreground group-hover:underline">
                         <span>{transaction.place.category.name}</span>
                       </div>
                     )}
+                    <div className="group-hover:underline">
+                      {transaction.place.name}
+                    </div>
                   </Link>
                 )}
               </TableCell>
