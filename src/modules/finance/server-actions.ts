@@ -33,6 +33,7 @@ import type { CreateTransactionTemplateFormType } from "@/modules/finance/schema
 import type { CreateWalletFormType } from "@/modules/finance/schemas/create-wallet-form-schema";
 import type { UpdateTransactionFormType } from "@/modules/finance/schemas/update-transaction-form-schema";
 import type { UpdateWalletFormType } from "@/modules/finance/schemas/update-wallet-form-schema";
+import { updatePlaceIsVisitedTx } from "@/modules/places/server-actions";
 
 export async function createWallet(wallet: CreateWalletFormType) {
   const userId = await getCurrentUserId();
@@ -358,6 +359,12 @@ export async function createTransaction(
 ) {
   await db.transaction(async (tx) => {
     await createTransactionTx(tx, transaction);
+    if (transaction.placeId) {
+      await updatePlaceIsVisitedTx(tx, {
+        placeId: transaction.placeId,
+        isVisited: true,
+      });
+    }
   });
   revalidatePath(transactionsRoute);
   redirect(transactionsRoute);
@@ -633,6 +640,13 @@ export async function updateTransaction(
           description: transaction.description,
         })
         .where(eq(transactions.id, id));
+    }
+
+    if (transaction.placeId) {
+      await updatePlaceIsVisitedTx(tx, {
+        placeId: transaction.placeId,
+        isVisited: true,
+      });
     }
   });
   revalidatePath(financeRoute);

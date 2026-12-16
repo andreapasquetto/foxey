@@ -11,7 +11,7 @@ import {
 } from "@/common/pagination";
 import { placesRoute } from "@/common/routes";
 import { getCurrentUserId } from "@/common/utils/auth";
-import { db } from "@/db/db";
+import { type DBTransaction, db } from "@/db/db";
 import { placeCategories, places } from "@/db/schemas/places";
 import type { CreatePlaceFormType } from "@/modules/places/schemas/create-place-form-schema";
 import type { UpdatePlaceFormType } from "@/modules/places/schemas/update-place-form-schema";
@@ -159,6 +159,26 @@ export async function updatePlace(place: UpdatePlaceFormType) {
     .where(eq(places.id, place.id));
   revalidatePath(placesRoute);
   redirect(placesRoute);
+}
+
+export async function updatePlaceIsVisitedTx(
+  tx: DBTransaction,
+  params: {
+    placeId: string;
+    isVisited: boolean;
+  },
+) {
+  const { placeId, isVisited } = params;
+  const place = await tx.query.places.findFirst({
+    columns: {
+      id: true,
+    },
+    where: eq(places.id, placeId),
+  });
+  if (!place) {
+    notFound();
+  }
+  await tx.update(places).set({ isVisited }).where(eq(places.id, placeId));
 }
 
 export async function deletePlace(formData: FormData) {
