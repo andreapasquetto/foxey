@@ -13,21 +13,27 @@ export const contacts = pgTable("contacts", {
 
 export const contactPhoneNumbers = pgTable("contact_phone_numbers", {
   id: uuid("id").defaultRandom().primaryKey(),
-  contactId: uuid("contact_id").references(() => contacts.id),
+  contactId: uuid("contact_id")
+    .notNull()
+    .references(() => contacts.id),
   value: varchar("value").notNull(),
   isArchived: boolean("is_archived").notNull().default(false),
 });
 
 export const contactEmails = pgTable("contact_emails", {
   id: uuid("id").defaultRandom().primaryKey(),
-  contactId: uuid("contact_id").references(() => contacts.id),
+  contactId: uuid("contact_id")
+    .notNull()
+    .references(() => contacts.id),
   value: varchar("value").notNull(),
   isArchived: boolean("is_archived").notNull().default(false),
 });
 
 export const contactAddresses = pgTable("contact_addresses", {
   id: uuid("id").defaultRandom().primaryKey(),
-  contactId: uuid("contact_id").references(() => contacts.id),
+  contactId: uuid("contact_id")
+    .notNull()
+    .references(() => contacts.id),
   isArchived: boolean("is_archived").notNull().default(false),
   value: varchar("value").notNull(),
 });
